@@ -17,7 +17,7 @@ const CurrentWeather = ({data}) => {
     case (data?.current.weather_code >= 51 && data?.current.weather_code <= 67):
       icon = <CloudDrizzle size={96} color="#000000" strokeWidth={1} />;
       break;
-    case (data?.current.weather_code >= 71 && data?.current.weather_code <= 77):
+    case (data?.current.weather_code >= 71 && data?.current.weather_code <= 86):
       icon = <Snowflake size={96} color="#00ffff" strokeWidth={1} />;
       break;
     default:

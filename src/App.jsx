@@ -4,6 +4,7 @@ import { getWeatherData } from './utils/api';
 import { getCityData } from './utils/api';
 import CurrentWeather from './components/CurrentWeather';
 import SearchBar from './components/SearchBar';
+import ForeCast from './components/Forecast';
 import './App.css'
 
 function App() {
@@ -13,6 +14,7 @@ function App() {
   const [cityInput , setCityInput] = useState('');
   const [searchResults, setSearchResults] = useState([]);
   const [selectedCity, setSelectedCity] = useState (null);
+  const [dailyForecast, setDailyForecast] = useState (null);
   
   
    const handleCitySearch = async () => {
@@ -32,23 +34,28 @@ function App() {
   const handleCitySelect = (city) => {
     getWeatherData(city.latitude, city.longitude).then((data) => {
       setCurrentWeather(data);
+      setDailyForecast(data.daily);
     });
     setSelectedCity(city);
     setSearchResults([city]);
     setCityInput ('');   
   }
- 
+  console.log('Daily forecast is ', dailyForecast);
+
 
   const handleDeleteSearchResults = () => {
     setSearchResults([]);
     setCityInput('');
     selectedCity && setSelectedCity(null);
     currentWeather && setCurrentWeather(null);
+    dailyForecast && setDailyForecast(null);
   }
 
   const deleteCityFromResults = (cId) => {
     const updatedResults = searchResults.filter(city => city.id !== cId);
     setSearchResults (updatedResults);
+    setCurrentWeather(null);
+    setDailyForecast(null);
   }
   
   
@@ -64,7 +71,8 @@ function App() {
                  handleDeleteSearchResults={handleDeleteSearchResults}
                  deleteCityFromResults={deleteCityFromResults}   
                  />
-      <CurrentWeather  data={currentWeather}/>          
+      <CurrentWeather  data={currentWeather}/>
+   {dailyForecast && <ForeCast daily={dailyForecast} />}
     </div>      
   )
 }
