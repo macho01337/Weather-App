@@ -1,0 +1,70 @@
+.current-weather-card {
+    background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+    transform: translateY(-20rem);
+    border-radius: 10px;
+    padding: 20px;
+    width: 500px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.details-grid {
+    display: grid;
+}
+
+
+.search-city {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: bold;
+    text-align: center;
+    font-size: 28px;
+    margin-top: 20px;
+    color: #000000;
+}
+
+.current-weather-title {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: bold;
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #000000;
+}
+
+.current-temp {
+    font-size: 20px;
+    margin: 5px 0;
+    color: #000000;
+}
+
+.temperature-span {
+    font-weight: bold;
+}
+
+.wind-speed {
+    font-size: 20px;
+    margin: 5px 0;
+    color: #000000;
+}
+
+.wind-span {
+    font-weight: bold;
+}
+ 
+.humidity {
+    font-size: 20px;
+    margin: 5px 0;
+    color: #000000;
+}
+
+.humidity-span {
+    font-weight: bold;
+}
+.weather-icon {
+    font-size: 40px;
+    margin-top: 15px;
+    text-align: center;
+    color: #000000;
+}

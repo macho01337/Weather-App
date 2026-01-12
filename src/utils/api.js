@@ -21,7 +21,7 @@ export async function getWeatherData(lat, lon) {
 
 
 export async function getCityData(cityName) {
-    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${cityName}&count=4&language=en`;
+    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${cityName}&count=1&language=en`;
     const response = await fetch(url);
     if (!response.ok) throw new Error('City not found');
     const data = await response.json();

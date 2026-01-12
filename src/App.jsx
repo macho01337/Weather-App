@@ -1,11 +1,10 @@
 import { useState, useEffect } from 'react'
-import { Axios } from 'axios';
 import { getWeatherData } from './utils/api';
 import { getCityData } from './utils/api';
 import CurrentWeather from './components/CurrentWeather';
 import SearchBar from './components/SearchBar';
-import ForeCast from './components/Forecast';
-import './App.css'
+import ForeCast from './components/ForeCast';
+import './index.css';
 
 function App() {
   const [currentWeather, setCurrentWeather] = useState(null);
@@ -40,7 +39,7 @@ function App() {
     setSearchResults([city]);
     setCityInput ('');   
   }
-  console.log('Daily forecast is ', dailyForecast);
+
 
 
   const handleDeleteSearchResults = () => {
@@ -60,8 +59,9 @@ function App() {
   
   
   return (
-    <div className="App">
-      <h1>Weather App</h1>
+   <div className="app">
+    <h1 className="title">Weather App | 🌩️</h1>
+    <div className="app-container">
       <SearchBar   
                  cityInput={cityInput}
                  onCityInputChange={setCityInput}
@@ -73,7 +73,8 @@ function App() {
                  />
       <CurrentWeather  data={currentWeather}/>
    {dailyForecast && <ForeCast daily={dailyForecast} />}
-    </div>      
+    </div>  
+   </div>      
   )
 }
 

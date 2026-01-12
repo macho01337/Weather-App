@@ -1,24 +1,31 @@
 import React, {useState, useEffect} from 'react'
-import { Sun } from 'lucide-react';
-import { CloudSun } from 'lucide-react';
-import { CloudDrizzle } from 'lucide-react';
-import { Snowflake } from 'lucide-react';
+import Sun from '../data/sun.svg'
+import CloudSun from '../data/cloud-sun.svg'
+import Rain from '../data/rain.svg'
+import Snow from '../data/snow.svg'
+import '../styles/CurrentWeather.css'
+
 
 const CurrentWeather = ({data}) => {
     let icon = '';
 
+    if (!data || !data.current) {
+      return null;
+    }
+  
+
   switch (true) {
     case (data?.current.weather_code >= 0 && data?.current.weather_code <= 2):
-      icon = <Sun size={80} color="#ffff00" /> ;
+      icon = <img src={Sun} alt="Sunny" width="96" height="86" />;
       break;
     case (data?.current.weather_code >= 3 && data?.current.weather_code <= 48):
-      icon = <CloudSun size={96} color="#000000" strokeWidth={1} />;
+      icon = <img src={CloudSun} alt="Cloud-Sun" width="96" height="86" />;
       break;
     case (data?.current.weather_code >= 51 && data?.current.weather_code <= 67):
-      icon = <CloudDrizzle size={96} color="#000000" strokeWidth={1} />;
+      icon = <img src={Rain} alt="Rain" width="96" height="86"/>;
       break;
     case (data?.current.weather_code >= 71 && data?.current.weather_code <= 86):
-      icon = <Snowflake size={96} color="#00ffff" strokeWidth={1} />;
+      icon = <img src={Snow} alt="Snow" width="96" height="86" />;
       break;
     default:
       icon = '🌈';
@@ -26,19 +33,20 @@ const CurrentWeather = ({data}) => {
 
 
   
-  
   return (
-    <div className="current-weather">
+    <div className="current-weather-card">
       { data ? (
         <>
-          <h2>Current Weather</h2>
-          <p>Temperature: {data.current.temperature_2m} °C</p>
-          <p>Wind Speed: {data.current.wind_speed_10m} km/h</p>
-          <p>moisture: {data.current.relative_humidity_2m} %</p>
-          <p>Weather Code: {icon}</p>
+        <div className="details-grid">
+          <h2 className="current-weather-title">Current Weather in: {data.timezone}</h2>
+          <p className="current-temp">🌡️ Temperature: <span className="temperature-span">{data.current.temperature_2m}</span> °C</p>
+          <p className="wind-speed">💨 Wind Speed: <span className="wind-span">{data.current.wind_speed_10m}</span> km/h</p>
+          <p className="humidity">💦 Humidity: <span className="humidity-span">{data.current.relative_humidity_2m}</span> %</p>
+          <p className="weather-icon"> {icon}</p>
+        </div>
         </>
       ) : (
-        <p>No weather data available.</p>
+        <p className="search-city">Please search for a city to see the current weather.</p>
       )}
       
     </div>
