@@ -60,7 +60,7 @@ function App() {
   
   return (
    <div className="app">
-    <h1 className="title">Weather App | 🌩️</h1>
+      <h1 className="title"> Weather App | 🌩️</h1>
     <div className="app-container">
       <SearchBar   
                  cityInput={cityInput}
